@@ -7,11 +7,11 @@ while True:
     user_name = input("Введите своё имя : ").strip()
     if not user_name:
         print("Имя не может быть пустым \nПопробуйте eщё раз.")
-        
     else:
         break
 
-# TODO: Спроси возраст и сохрани в переменную user_age (не забудь преобразовать в число)
+# TODO: Спроси возраст и сохрани в переменную user_age
+# (не забудь преобразовать в число)
 while True:
     user_age_str = input("Введите свой возраст: ")
     try:
@@ -30,7 +30,8 @@ while True:
     except ValueError:
         print("Вы ввели не число. Попробуйте ещё раз.")
 
-# TODO: Запроси рост (в метрах, например 1.75) и сохрани в user_height (тип float)
+# TODO: Запроси рост (в метрах, например 1.75) и сохрани в user_height
+# (тип float)
 while True:
     user_height_str = input("Введите Ваш рост в метрах: ")
     try:
@@ -42,24 +43,31 @@ while True:
 # 3. Логика расчетов (Функции как "черный ящик": используем арифметику)
 # Формула ИМТ: вес разделить на (рост в квадрате)
 # TODO: Рассчитай bmi (Индекс массы тела)
-
 # расчёт индекса массы тела
-def bmi(user_weight, user_height ):
+
+
+def bmi(user_weight, user_height):
     return user_weight / (pow(user_height, 1))
+
 
 # Подсчет воды: вес * 30 мл
 # TODO: Рассчитай water_needed
 
 # расчёт нормы потребления воды
-NORM_WATER = 30 # норма воды в мл
+# норма воды в мл
+NORM_WATER = 30
+
+
 def water_needed(user_weight):
     return round((user_weight * NORM_WATER) / 1000, 2)
 
+
 # 4. Вывод красивого результата
-# TODO: Используй f-строку, чтобы вывести приветствие, например: "Привет, Иван!"
+# TODO: Используй f-строку, чтобы вывести приветствие,
+# например: "Привет, Иван!"
 print(f"Привет : {user_name}!")
 # TODO: Выведи возраст, ИМТ (округленный до 1 знака) и норму воды.
 print(f"Твой возраст : {user_age}.")
-print(f"Твой ИМТ :", round(bmi(user_weight, user_height), 2), ".")
+print(f"Твой ИМТ : {round(bmi(user_weight, user_height), 2)}.")
 print(f"Твоя норма воды : {water_needed(user_weight)} .")
 print("Расчет окончен. Будьте здоровы!")
