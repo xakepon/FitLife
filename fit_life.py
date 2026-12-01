@@ -85,10 +85,11 @@ def water_needed(user_weight):
 
 # 4. Вывод красивого результата
 # TODO: Используй f-строку, чтобы вывести приветствие,
-# например: "Привет, Иван!"
+
 print(f"Привет : {user_name}!")
 # TODO: Выведи возраст, ИМТ (округленный до 1 знака) и норму воды.
 print(f"Твой возраст : {user_age}.")
 print(f"Твой ИМТ : {round(bmi(user_weight, user_height), 2)}.")
-print(f"Твоя норма воды : {water_needed(user_weight)} .")
+water_liters = water_needed(user_weight)
+print(f"Твоя норма воды: {water_liters} л.")
 print("Расчет окончен. Будьте здоровы!")
