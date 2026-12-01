@@ -47,6 +47,9 @@ while True:
 
 
 def bmi(user_weight, user_height):
+    """расчёт индекса массы тела по формуле
+       вес разделить на (рост в квадрате)
+    """
     return user_weight / (pow(user_height, 1))
 
 
@@ -59,6 +62,9 @@ NORM_WATER = 30
 
 
 def water_needed(user_weight):
+    """расчёт нормы потребления воды по формуле
+        вес умножить 30 мл, далее привести число к литрам
+    """
     return round((user_weight * NORM_WATER) / 1000, 2)
 
 
