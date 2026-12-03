@@ -1,19 +1,5 @@
 # Проект FitLife - MVP версия 1.0
 
-def is_in_range(value: float, min_val: float, max_val: float) -> bool:
-    """Проверить, что значение попадает в допустимый диапазон.
-
-    Args:
-        value: Проверяемое значение.
-        min_val: Минимально допустимое значение.
-        max_val: Максимально допустимое значение.
-
-    Returns:
-        bool: True, если значение в диапазоне, иначе False.
-    """
-    return min_val <= value <= max_val
-
-
 # Запрос у пользователя его имени
 while True:
     user_name = input("Введите своё имя : ").strip()
@@ -22,42 +8,49 @@ while True:
     else:
         break
 
+AGE_MIN = 18
+AGE_MAX = 45
+
 # Запрос у пользователя его возраста
 while True:
     user_age_str = input("Введите свой возраст: ")
     try:
         user_age = int(user_age_str)
-        if is_in_range(user_age, 1, 140):
+        if AGE_MIN <= user_age <= AGE_MAX:
             break  # всё ок: число и в диапазоне → выходим из цикла
         else:
-            print("Возраст должен быть от 1 до 140 лет. Попробуйте ещё раз.")
+            print(f"Возраст должен быть от {AGE_MIN} до {AGE_MAX} лет.")
     except ValueError:
         print("Введено не целое число. Попробуйте ещё раз.")
 
 
+WEIGHT_MIN = 20
+WEIGHT_MAX = 350
 # Запроси у пользователя его веса (в кг)
 while True:
     user_weight_str = input("Введите Ваш вес в килограммах: ")
     user_weight_str_normal = user_weight_str.strip().replace(",", ".")
     try:
         user_weight = float(user_weight_str_normal)
-        if is_in_range(user_weight, 1, 350):
+        if WEIGHT_MIN <= user_weight <= WEIGHT_MAX:
             break  # всё ок: число и в диапазоне → выходим из цикла
         else:
-            print("Вес должен быть от 1 до 350 кг. Попробуйте ещё раз.")
+            print(f"Вес должен быть от {WEIGHT_MIN} до {WEIGHT_MAX} кг.")
     except ValueError:
         print("Вы ввели не число. Попробуйте ещё раз.")
 
+HEIGHT_MIN = 0.5
+HEIGHT_MAX = 2.5
 # Запрос у пользователя его роста в метрах
 while True:
     user_height_str = input("Введите Ваш рост в метрах: ")
     user_height_str_normal = user_height_str.strip().replace(",", ".")
     try:
         user_height = float(user_height_str_normal)
-        if is_in_range(user_height, 1, 3):
+        if HEIGHT_MIN <= user_height <= HEIGHT_MAX:
             break  # всё ок: число и в диапазоне → выходим из цикла
         else:
-            print("Рост должен быть от 1 до 3 м. Попробуйте ещё раз.")
+            print(f"Рост должен быть от {HEIGHT_MIN} до {HEIGHT_MAX} м.")
     except ValueError:
         print("Вы ввели не число. Попробуйте ещё раз.")
 
@@ -74,7 +67,7 @@ def bmi(user_weight, user_height):
     Returns:
         float: Значение ИМТ.
     """
-    return (user_weight / (user_height ** 2))
+    return round((user_weight / (user_height ** 2)), 1)
 
 
 # коэф. нормы воды в мл для 1 кг веса пользователя
@@ -95,7 +88,7 @@ def water_needed(user_weight):
         float: Рекомендуемый суточный объём воды в литрах,
         округлённый до 2 знаков.
     """
-    return round((user_weight * NORM_WATER) / ML_TO_LITR, 2)
+    return round((user_weight * NORM_WATER) / ML_TO_LITR, 1)
 
 
 # Пороги и формулировки для возраста 18—25 лет
@@ -137,15 +130,26 @@ def get_bmi_categories(age: int) -> list:
     return BMI_AGE_26_45
 
 
+def get_bmi_description(bmi_value, age):
+    """
+    Возвращает текстовое описание категории состояния по значению ИМТ.
+
+    Параметры:
+        bmi_value (float): значение индекса массы тела (ИМТ).
+        age (int): возраст пользователя в годах.
+    """
+    categories = get_bmi_categories(age)
+    for threshold, description in categories:
+        if bmi_value < threshold:
+            return description
+    return categories[-1][1]
+
+
 # вывод итоговый данных пользователя
 print(f"Твой возраст : {user_age}.")
-print(f"Твой ИМТ : {round(bmi(user_weight, user_height), 2)}.")
-categories = get_bmi_categories(user_age)
-bmi_value = round(bmi(user_weight, user_height), 2)
-for threshold, description in categories:
-    if bmi_value < threshold:
-        print(f"Оценка: {description}.")
-        break
+bmi_value = bmi(user_weight, user_height)
+print(f"Твой ИМТ : {bmi_value}.")
+print(f"Оценка по значению ИМТ: {get_bmi_description(bmi_value, user_age)}.")
 water_liters = water_needed(user_weight)
 print(f"Твоя норма воды: {water_liters} л.")
-print("Расчет окончен. Будь здоров !")
+print("Расчет окончен. Будь здоров!")
